@@ -9,15 +9,19 @@ newline) as UTF-8 to $MAKEFUN_OUTPUT_DIR/entry.txt, defaulting to
 import os
 from pathlib import Path
 
+# Three beats: the count (fifth snooze), the betrayal (midnight-you's gym
+# promise vetoed by blanket-you), and the resignation (the clock quits and
+# reports to the blanket, the real authority in the house).
 LINE = (
-    "5th snooze. midnight-you promised a 5am gym era; blanket-you vetoed it. "
-    "i'm texting the blanket now, it runs this house."
+    "5th snooze. midnight-you promised a 5am gym era, blanket-you vetoed it. "
+    "i quit. i'm texting the blanket now. it runs this house."
 )
 
 
 def main() -> None:
     assert "\n" not in LINE and "\r" not in LINE, "entry must be one line"
-    assert LINE.strip(), "entry must not be only white space"
+    assert LINE == LINE.strip() and LINE, "entry must have no edge whitespace"
+    assert "5th snooze" in LINE, "entry must reference the fifth snooze"
     assert len(LINE) + 1 < 140, "entry plus newline must be under 140 characters"
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
